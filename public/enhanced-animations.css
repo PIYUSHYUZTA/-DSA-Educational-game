@@ -1,0 +1,500 @@
+/* ENHANCED ANIMATIONS AND ICONS */
+
+/* Floating Animation for Icons */
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Pulse Animation */
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+/* Glow Animation */
+@keyframes glow {
+    0%, 100% {
+        box-shadow: 0 0 20px rgba(0, 242, 255, 0.3);
+    }
+    50% {
+        box-shadow: 0 0 40px rgba(0, 242, 255, 0.6);
+    }
+}
+
+/* Rotate Animation */
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Shake Animation */
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+    20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+/* Bounce Animation */
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-20px);
+    }
+    60% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Slide In From Left */
+@keyframes slideInLeft {
+    from {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Slide In From Right */
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Scale In */
+@keyframes scaleIn {
+    from {
+        transform: scale(0);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Enhanced Game Card with Icon Animation */
+.game-card .game-icon {
+    font-size: 80px;
+    display: block;
+    margin: 0 auto 20px;
+    animation: float 3s ease-in-out infinite;
+    filter: drop-shadow(0 5px 15px rgba(0, 242, 255, 0.5));
+    transition: all 0.3s ease;
+}
+
+.game-card:hover .game-icon {
+    animation: bounce 0.6s ease;
+    transform: scale(1.2);
+    filter: drop-shadow(0 10px 30px rgba(0, 242, 255, 0.8));
+}
+
+/* Badge Animations */
+.game-badge {
+    display: inline-block;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    margin: 5px;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.badge-strategy {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.badge-action {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    box-shadow: 0 4px 15px rgba(245, 87, 108, 0.4);
+}
+
+.badge-puzzle {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    box-shadow: 0 4px 15px rgba(0, 242, 254, 0.4);
+}
+
+/* Difficulty Indicator */
+.difficulty-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin: 10px 0;
+}
+
+.difficulty-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #00f2ff;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+.difficulty-dot:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.difficulty-dot:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+/* Stats Card Animation */
+.stats-card {
+    animation: slideInLeft 0.6s ease-out;
+}
+
+.stats-card:nth-child(2) {
+    animation: slideInRight 0.6s ease-out;
+}
+
+/* Button Ripple Effect */
+.btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.btn:active::after {
+    width: 300px;
+    height: 300px;
+}
+
+/* Loading Spinner */
+.loading-spinner {
+    width: 50px;
+    height: 50px;
+    border: 5px solid rgba(0, 242, 255, 0.3);
+    border-top-color: #00f2ff;
+    border-radius: 50%;
+    animation: rotate 1s linear infinite;
+}
+
+/* Icon Hover Effects */
+.icon-hover {
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.icon-hover:hover {
+    transform: scale(1.2) rotate(10deg);
+    filter: drop-shadow(0 5px 15px rgba(0, 242, 255, 0.8));
+}
+
+/* Notification Badge */
+.notification-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: #f5576c;
+    color: white;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: bold;
+    animation: pulse 1s ease-in-out infinite;
+}
+
+/* Progress Bar Animation */
+.progress-bar {
+    height: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #667eea 0%, #00f2ff 100%);
+    border-radius: 10px;
+    transition: width 0.5s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.progress-fill::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+/* Card Stagger Animation */
+.game-card:nth-child(1) { animation: scaleIn 0.4s ease-out 0.1s both; }
+.game-card:nth-child(2) { animation: scaleIn 0.4s ease-out 0.2s both; }
+.game-card:nth-child(3) { animation: scaleIn 0.4s ease-out 0.3s both; }
+.game-card:nth-child(4) { animation: scaleIn 0.4s ease-out 0.4s both; }
+.game-card:nth-child(5) { animation: scaleIn 0.4s ease-out 0.5s both; }
+.game-card:nth-child(6) { animation: scaleIn 0.4s ease-out 0.6s both; }
+
+/* Hover Sound Indicator */
+.sound-indicator {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    background: rgba(0, 242, 255, 0.2);
+    border: 2px solid #00f2ff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    animation: glow 2s ease-in-out infinite;
+}
+
+.sound-indicator:hover {
+    transform: scale(1.1);
+    background: rgba(0, 242, 255, 0.4);
+}
+
+.sound-indicator.muted {
+    opacity: 0.5;
+    animation: none;
+}
+
+
+/* Playing Animation for Sound Indicator */
+.sound-indicator.playing {
+    animation: bounce 0.3s ease;
+}
+
+/* Enhanced Stats Display */
+.stat-item {
+    position: relative;
+    animation: slideInLeft 0.6s ease-out;
+}
+
+.stat-item:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.stat-item:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+.stat-item:nth-child(4) {
+    animation-delay: 0.3s;
+}
+
+.stat-value {
+    font-size: 2em;
+    font-weight: bold;
+    background: linear-gradient(135deg, #667eea 0%, #00f2ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+/* Menu Header Animation */
+.menu-header h1 {
+    animation: scaleIn 0.6s ease-out;
+    text-shadow: 0 0 20px rgba(0, 242, 255, 0.5);
+}
+
+.menu-header p {
+    animation: slideInLeft 0.8s ease-out;
+}
+
+/* Button Hover Effects */
+.btn {
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(0, 242, 255, 0.4);
+}
+
+.btn:active {
+    transform: translateY(-1px);
+}
+
+/* Game Card Hover Glow */
+.game-card::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, #667eea, #00f2ff, #667eea);
+    border-radius: 25px;
+    opacity: 0;
+    z-index: -1;
+    transition: opacity 0.3s ease;
+    background-size: 200% 200%;
+    animation: gradientShift 3s ease infinite;
+}
+
+.game-card:hover::before {
+    opacity: 1;
+}
+
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Icon Glow Effect */
+.game-icon {
+    position: relative;
+}
+
+.game-icon::after {
+    content: attr(data-icon);
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    filter: blur(20px);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.game-card:hover .game-icon::after {
+    opacity: 0.6;
+}
+
+/* Settings Button Animation */
+button[style*="position: absolute"] {
+    animation: rotate 20s linear infinite;
+}
+
+button[style*="position: absolute"]:hover {
+    animation: pulse 0.5s ease;
+}
+
+/* User Info Animation */
+.user-info {
+    animation: slideInRight 0.8s ease-out;
+}
+
+/* Loading Text Animation */
+.loading-text {
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* Auth Box Animation */
+.auth-box {
+    animation: scaleIn 0.6s ease-out;
+}
+
+.auth-box input:focus {
+    box-shadow: 0 0 20px rgba(0, 242, 255, 0.5);
+    border-color: #00f2ff;
+}
+
+/* Form Group Animation */
+.form-group {
+    animation: slideInLeft 0.6s ease-out;
+}
+
+.form-group:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+/* Particle Trail Effect */
+@keyframes particleTrail {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-100px) scale(0);
+        opacity: 0;
+    }
+}
+
+.particle {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    background: #00f2ff;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: particleTrail 1s ease-out forwards;
+}
+
+/* Score Display Animation */
+.score-display {
+    animation: slideInRight 0.6s ease-out;
+    font-weight: bold;
+    text-shadow: 0 0 10px rgba(0, 242, 255, 0.5);
+}
+
+/* Game Area Fade In */
+.game-area {
+    animation: fadeIn 0.8s ease-out;
+}
+
+/* Back Button Hover */
+.btn-secondary:hover {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    transform: translateX(-5px);
+}

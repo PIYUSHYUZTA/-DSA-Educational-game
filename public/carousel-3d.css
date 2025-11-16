@@ -1,0 +1,346 @@
+/* 3D CAROUSEL EFFECT */
+
+.games-carousel-container {
+    perspective: 1200px;
+    width: 100%;
+    height: 700px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 50px 0;
+}
+
+.games-carousel {
+    position: relative;
+    width: 400px;
+    height: 400px;
+    transform-style: preserve-3d;
+    transition: transform 0.8s cubic-bezier(0.4, 0.0, 0.2, 1);
+}
+
+.carousel-card {
+    position: absolute;
+    width: 320px;
+    height: 420px;
+    left: 50%;
+    top: 50%;
+    margin-left: -160px;
+    margin-top: -210px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(15px);
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    border-radius: 25px;
+    padding: 30px;
+    cursor: pointer;
+    transition: all 0.5s cubic-bezier(0.4, 0.0, 0.2, 1);
+    transform-style: preserve-3d;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    pointer-events: all;
+}
+
+.carousel-card:hover {
+    border-color: #00f2ff;
+    box-shadow: 
+        0 20px 60px rgba(0, 242, 255, 0.5),
+        0 0 0 2px rgba(0, 242, 255, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.12);
+    transform: scale(1.05) !important;
+}
+
+/* Position cards in 3D circle - REDUCED DEPTH for better visibility */
+.carousel-card:nth-child(1) {
+    transform: rotateY(0deg) translateZ(350px);
+}
+
+.carousel-card:nth-child(2) {
+    transform: rotateY(60deg) translateZ(350px);
+}
+
+.carousel-card:nth-child(3) {
+    transform: rotateY(120deg) translateZ(350px);
+}
+
+.carousel-card:nth-child(4) {
+    transform: rotateY(180deg) translateZ(350px);
+}
+
+.carousel-card:nth-child(5) {
+    transform: rotateY(240deg) translateZ(350px);
+}
+
+.carousel-card:nth-child(6) {
+    transform: rotateY(300deg) translateZ(350px);
+}
+
+/* Active card (front) */
+.carousel-card.active {
+    z-index: 10;
+    transform: rotateY(0deg) translateZ(400px) scale(1.15);
+    border-color: #00f2ff;
+    box-shadow: 
+        0 30px 80px rgba(0, 242, 255, 0.6),
+        0 0 0 2px rgba(0, 242, 255, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* Card content */
+.carousel-card .game-icon {
+    font-size: 80px;
+    display: block;
+    margin: 0 auto 20px;
+    animation: float 3s ease-in-out infinite;
+    filter: drop-shadow(0 5px 15px rgba(0, 242, 255, 0.5));
+    transition: all 0.3s ease;
+}
+
+.carousel-card:hover .game-icon {
+    transform: scale(1.2);
+    filter: drop-shadow(0 10px 30px rgba(0, 242, 255, 0.8));
+}
+
+.carousel-card h2 {
+    font-size: 1.8em;
+    margin: 15px 0;
+    color: #fff;
+    text-align: center;
+}
+
+.carousel-card p {
+    color: rgba(255, 255, 255, 0.7);
+    text-align: center;
+    font-size: 0.95em;
+    line-height: 1.6;
+}
+
+/* Badge styling */
+.carousel-card .game-badge {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    display: inline-block;
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+/* Difficulty indicator */
+.carousel-card .difficulty-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    margin-top: 15px;
+}
+
+.carousel-card .difficulty-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #00f2ff;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+.carousel-card .difficulty-dot:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.carousel-card .difficulty-dot:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+/* Navigation controls */
+.carousel-nav {
+    position: absolute;
+    bottom: -80px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 15px;
+    z-index: 100;
+}
+
+.carousel-nav-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+    font-size: 24px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.carousel-nav-btn:hover {
+    background: rgba(0, 242, 255, 0.2);
+    border-color: #00f2ff;
+    transform: scale(1.1);
+}
+
+/* Rotation animations */
+@keyframes rotateCarousel {
+    from {
+        transform: rotateY(0deg);
+    }
+    to {
+        transform: rotateY(360deg);
+    }
+}
+
+/* Card entrance animation */
+@keyframes cardEntrance {
+    from {
+        opacity: 0;
+        transform: rotateY(0deg) translateZ(0px) scale(0.5);
+    }
+    to {
+        opacity: 1;
+        transform: rotateY(var(--rotation)) translateZ(600px) scale(1);
+    }
+}
+
+/* Shimmer effect on active card */
+.carousel-card.active::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(0, 242, 255, 0.1), transparent);
+    transform: rotate(45deg);
+    animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+    0% {
+        transform: rotate(45deg) translate(-100%, -100%);
+    }
+    100% {
+        transform: rotate(45deg) translate(100%, 100%);
+    }
+}
+
+/* Info display for active card */
+.carousel-info {
+    position: absolute;
+    bottom: -150px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    width: 500px;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.carousel-info.show {
+    opacity: 1;
+}
+
+.carousel-info h3 {
+    font-size: 2em;
+    color: #00f2ff;
+    margin-bottom: 10px;
+    text-shadow: 0 0 20px rgba(0, 242, 255, 0.5);
+}
+
+.carousel-info p {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 1.1em;
+}
+
+/* Instruction text */
+.carousel-instructions {
+    position: absolute;
+    top: -60px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.95em;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.carousel-instructions span {
+    color: #00f2ff;
+    font-weight: bold;
+}
+
+/* Play button for active card */
+.carousel-play-btn {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 15px 40px;
+    background: linear-gradient(135deg, #667eea 0%, #00f2ff 100%);
+    border: none;
+    border-radius: 30px;
+    color: #fff;
+    font-size: 1.2em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.carousel-card.active .carousel-play-btn {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.carousel-play-btn:hover {
+    transform: translateX(-50%) scale(1.1);
+    box-shadow: 0 10px 30px rgba(0, 242, 255, 0.5);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .games-carousel-container {
+        height: 600px;
+        perspective: 1000px;
+    }
+    
+    .carousel-card {
+        width: 260px;
+        height: 360px;
+        margin-left: -130px;
+        margin-top: -180px;
+    }
+    
+    .carousel-card:nth-child(1) {
+        transform: rotateY(0deg) translateZ(280px);
+    }
+    
+    .carousel-card:nth-child(2) {
+        transform: rotateY(60deg) translateZ(280px);
+    }
+    
+    .carousel-card:nth-child(3) {
+        transform: rotateY(120deg) translateZ(280px);
+    }
+    
+    .carousel-card:nth-child(4) {
+        transform: rotateY(180deg) translateZ(280px);
+    }
+    
+    .carousel-card:nth-child(5) {
+        transform: rotateY(240deg) translateZ(280px);
+    }
+    
+    .carousel-card:nth-child(6) {
+        transform: rotateY(300deg) translateZ(280px);
+    }
+    
+    .carousel-card.active {
+        transform: rotateY(0deg) translateZ(320px) scale(1.1);
+    }
+}
